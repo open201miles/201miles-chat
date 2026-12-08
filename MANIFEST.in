@@ -1,0 +1,8 @@
+include CHANGELOG.md
+include LICENSE
+include README.md
+include README_de.md
+include RELEASE_GATE.md
+include SECURITY.md
+include SKILL.md
+include docs/PLANNING.md

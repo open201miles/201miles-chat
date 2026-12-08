@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "201miles-chat"
+version = "0.3.3"
+description = "Backend-agnostic chat runtime with isolated sessions, model adapters, and dual-mode security"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Lukas Geiger", email = "lukisch@users.noreply.github.com" },
+]
+keywords = [
+    "agent-orchestration",
+    "ai-agents",
+    "anthropic",
+    "anti-ssrf",
+    "asyncio",
+    "backend-agnostic",
+    "chat",
+    "chat-runtime",
+    "claude",
+    "cli",
+    "dual-mode",
+    "201miles",
+    "llm",
+    "local-first",
+    "ollama",
+    "open201miles",
+    "openai",
+    "python",
+    "safe-mode",
+    "zero-egress",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Chat",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+
+# Pflicht-Abhängigkeiten: nur httpx (für Backends) + keine BACH-Bindung
+dependencies = [
+    "httpx>=0.27",
+]
+
+# Optionale Gruppen — Backend-spezifisch oder Feature-Gates
+[project.optional-dependencies]
+search = ["duckduckgo-search>=6.0"]
+html = ["lxml>=5.0"]
+dev = [
+    "build>=1.2",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.11",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/open201miles/201miles-chat"
+Documentation = "https://github.com/open201miles/201miles-chat#readme"
+Repository = "https://github.com/open201miles/201miles-chat.git"
+Issues = "https://github.com/open201miles/201miles-chat/issues"
+Changelog = "https://github.com/open201miles/201miles-chat/blob/main/CHANGELOG.md"
+Contributing = "https://github.com/open201miles/201miles-chat/blob/main/CONTRIBUTING.md"
+Security = "https://github.com/open201miles/201miles-chat/blob/main/SECURITY.md"
+Notice = "https://github.com/open201miles/201miles-chat/blob/main/NOTICE"
+"Plain-Text License" = "https://github.com/open201miles/201miles-chat/blob/main/LICENSE"
+"Third-Party Licenses" = "https://github.com/open201miles/201miles-chat/blob/main/THIRD_PARTY_LICENSES.md"
+"Third-Party Licenses (Text)" = "https://github.com/open201miles/201miles-chat/blob/main/THIRD_PARTY_LICENSES.txt"
+"Level 1 SBOM" = "https://github.com/open201miles/201miles-chat/blob/main/THIRD_PARTY_LICENSES.txt"
+"LLM-Ready" = "https://github.com/open201miles/201miles-chat/blob/main/llms.txt"
+"Organization" = "https://github.com/open201miles"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+miles201_chat = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -v --basetemp=.pytest_temp"
+testpaths = ["tests"]
+pythonpath = ["src"]
+norecursedirs = [".git", ".pytest_cache", ".pytest_temp", "__pycache__", "build", "dist", ".venv", ".hypothesis", ".turbo", ".nyc_output", ".tox"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

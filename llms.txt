@@ -1,0 +1,87 @@
+# 201miles-chat
+
+> Backend-agnostic Python chat runtime with isolated sessions, model adapters, dual-mode security, and bounded tool execution for the 201miles shell.
+
+## System Metadata
+- Package Name: 201miles-chat
+- Python Module: miles201_chat
+- Version: 0.3.3
+- Architecture: 100% Local-First / Zero-Egress
+- Security: Dual-Mode Policy (Safe vs Full) / Non-Elevation User-Mode
+- License: MIT License
+- Ecosystem: open201miles
+- Umbrella: open201miles
+- Last Checked: 2026-11-01
+- Verified Tests: 248 passed, 4 skipped | 100% green
+
+## Architectural Purpose
+`201miles-chat` is a lightweight, backend-agnostic chat orchestration library for local-first and sovereign agent systems. Extracted and decoupled from the monolithic BACH core, it has zero dependencies on FastAPI or server frameworks. It can be embedded within `201miles`, desktop tray applications, terminal CLIs, or autonomous background agent runners.
+
+## Core Concepts & Primitives
+1. **ModelBackend Interface:** Universal model adapter abstraction with implementations for Ollama (`OllamaBackend`), OpenAI REST endpoints (`OpenAIBackend`), LM Studio (`LMStudioBackend`), Hermes Agent (`HermesBackend`), Anthropic Messages API (`AnthropicBackend`), and sandboxed CLI runners (`CLIBackend`).
+2. **ChatRuntime Engine:** Core orchestration loop managing per-chat mutex locks, context compaction, turn serialization, and multi-round tool execution.
+3. **Dual-Mode Security Model:**
+   - **Safe Mode (Default):** Read-only bounded file readers, strict SSRF-protected HTTP fetching, and allowlisted non-destructive executables without shell interpolation.
+   - **Full Mode (Opt-In):** Unrestricted shell and file mutation capabilities for trusted administrative operators.
+   - **Fail-Closed Mode Resolution:** All modes coerced via `as_mode()`; invalid strings raise `ValueError` immediately.
+4. **ToolProvider & ToolRegistry:** Decoupled protocol abstraction for tool definitions, schema extraction, and worker-thread dispatching via `asyncio.to_thread`. Includes `MCPToolProvider` for seamless integration of MCP server tools.
+5. **ChatStore Protocol:** Storage abstraction supporting ephemeral in-memory storage or SQLite with Write-Ahead Logging (WAL) and per-turn concurrency isolation.
+
+## Module Structure
+- `miles201_chat.backend`: `ModelBackend`, `OllamaBackend`, `OpenAIBackend`, `LMStudioBackend`, `HermesBackend`, `AnthropicBackend`, `CLIBackend`, `create_backend`.
+- `miles201_chat.runtime`: `ChatRuntime`, `ChatSession`, context bounding, and turn loop orchestration.
+- `miles201_chat.security`: `SafetyPolicy`, `Mode` (`safe`/`full`), `as_mode`, command allowlist, SSRF validation.
+- `miles201_chat.store`: `ChatStore` protocol, `SQLiteChatStore`, and `InMemoryChatStore`.
+- `miles201_chat.tools`: `ToolProvider` protocol, `ToolRegistry`, `MCPToolProvider`, `tool_def`, built-in safe tools (`read_file`, `grep_file`, `glob_files`, `safe_shell`, `web_fetch`, `web_search`).
+- `miles201_chat.read_evidence`: `format_read_evidence` helper serializing bounded source excerpts into schema `201miles.read-evidence.v1` with code-point offsets, EOF/truncation state, continuation cursors, and integrity digests.
+
+## Ten Governance & Runtime Invariants
+1. Backend Agnosticism & Zero Lock-in: Swappable adapters for local and cloud models.
+2. Dual-Mode Policy Isolation: Hard separation between Safe and Full execution modes.
+3. Turn Serialization per Chat ID: Asyncio mutex per `chat_id` prevents race conditions.
+4. Bounded Tool Execution & Anti-Runaway Protection: Max 16 tools per turn, bounded tool rounds.
+5. Non-Blocking Offloaded Tool Dispatch: Synchronous handlers dispatched to worker threads.
+6. Fail-Closed Strict Mode Coercion: Unknown mode strings raise `ValueError` immediately.
+7. Hardened SSRF & Local Address Rejection: Web fetching blocks loopback and private subnets.
+8. Concurrency-Safe SQLite WAL Storage: Short-lived connections, WAL mode, transaction isolation.
+9. Assistant Authority History Compaction: Conversation summaries stay at `assistant` role.
+10. Cross-Platform Operating System Parity: Trusted Windows System32 resolution and POSIX paths.
+
+## Quick Usage
+```python
+import asyncio
+from miles201_chat import ChatRuntime, OllamaBackend, SQLiteChatStore, Mode
+
+async def main():
+    backend = OllamaBackend(default_model="qwen3.5:35b-a3b")
+    store = SQLiteChatStore()
+    runtime = ChatRuntime(backend=backend, store=store)
+    answer = await runtime.process("Hello world", chat_id="demo-1", mode=Mode.SAFE)
+    print(answer)
+
+asyncio.run(main())
+```
+
+## Testing & Validation
+```powershell
+$env:PYTHONIOENCODING="utf-8"
+pytest
+ruff check .
+```
+
+## Target Personas
+1. `[PERSONA-01]` Sovereign Agent Developers: Deterministic tool-use bounding, turn serialization, and loop ceilings.
+2. `[PERSONA-02]` Desktop Application Authors: Serverless in-process chat orchestration without heavy microservices.
+3. `[PERSONA-03]` Privacy-First Security Architects: Safe mode defaults, zero egress, and anti-SSRF protections.
+4. `[PERSONA-04]` Local LLM & Ollama Engineers: Native Ollama, LM Studio, and Hermes adapters with auto-detection.
+
+## Architectural Topology & Comparative Differentiation
+- **ASCII Four-View Architectural Topology:** High-level projection across User Application Layer, Dual-Mode Security Layer, Runtime Engine & Tool Dispatcher Layer, and Storage & Execution Layer.
+- **10-Dimension Comparative Matrix:** Benchmarked against LangChain, AutoGen, LlamaIndex, and Raw Provider SDKs on Local-First Zero-Egress, Fail-Closed Security, Concurrency Isolation, Process Elevation Guard, and In-Process Footprint.
+- **Statutory Disclaimer & SLA:** German Civil Code § 521 BGB gratuitous software liability limitation and binding 48-hour Security Response SLA (`https://github.com/open201miles/201miles-chat/security/advisories/new`).
+
+## Third-Party Licenses & Invariants
+- Core Dependencies: `httpx>=0.27` (BSD-3-Clause).
+- Optional: `duckduckgo-search>=6.0` (MIT), `lxml>=5.0` (BSD-3-Clause / ZPL 2.1).
+- Invariants: `INV-LOCAL-01` (Local-First), `INV-UNPRIV-02` (Unprivileged), `INV-LOOPBACK-03` (Loopback-Only IPC), through `INV-SLA-10` (48h Security Response SLA).
+- Full legal inventory & Level 1 SBOM: Canonical `NOTICE`, Markdown inventory `THIRD_PARTY_LICENSES.md`, and plain-text Level 1 SBOM companion `THIRD_PARTY_LICENSES.txt`.
