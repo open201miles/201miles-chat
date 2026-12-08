@@ -13,7 +13,6 @@ import os
 import pathlib
 import re
 import shlex
-import shutil
 import sys
 from enum import StrEnum
 
@@ -193,20 +192,45 @@ class SafetyPolicy:
                 ),
                 None,
             )
+            if resolved is None:
+                return None
+            if not any(
+                resolved == root.resolve() or root.resolve() in resolved.parents
+                for root in trusted_roots
+            ):
+                return None
+            return [str(resolved), *parts[1:]]
         else:
-            trusted_roots = [
-                pathlib.Path(path) for path in ("/bin", "/usr/bin", "/sbin", "/usr/sbin")
-            ]
-            found = shutil.which(executable)
-            resolved = pathlib.Path(found).resolve() if found else None
-        if resolved is None:
-            return None
-        if not any(
-            resolved == root.resolve() or root.resolve() in resolved.parents
-            for root in trusted_roots
-        ):
-            return None
-        return [str(resolved), *parts[1:]]
+            trusted_roots = (
+                pathlib.Path("/bin"),
+                pathlib.Path("/usr/bin"),
+                pathlib.Path("/sbin"),
+                pathlib.Path("/usr/sbin"),
+            )
+            allowed_target_roots = (
+                *trusted_roots,
+                pathlib.Path("/usr/lib"),
+                pathlib.Path("/usr/libexec"),
+            )
+            candidate = next(
+                (
+                    root / executable
+                    for root in trusted_roots
+                    if (root / executable).is_file() and os.access(root / executable, os.X_OK)
+                ),
+                None,
+            )
+            if candidate is None:
+                return None
+            resolved = candidate.resolve()
+            if not any(
+                resolved == root.resolve() or root.resolve() in resolved.parents
+                for root in allowed_target_roots
+            ):
+                return None
+            # Preserve the allowlisted symlink path as argv[0] so multicall
+            # binaries (e.g. Ubuntu 26.04 rust-coreutils) retain command identity.
+            return [str(candidate), *parts[1:]]
 
     def is_safe_command(self, cmd: str) -> bool:
         """True if ``cmd`` can be resolved to a trusted read-only executable."""
