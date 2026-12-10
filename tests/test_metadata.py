@@ -1,6 +1,7 @@
 """Automated metadata, discoverability, documentation, and parity contract tests for 201miles-chat."""
 
 from pathlib import Path
+import json
 import re
 import tomllib
 
@@ -55,6 +56,35 @@ def _assert_action_min_major(workflow_text: str, action: str, min_major: int) ->
         assert ver_match is not None and int(ver_match.group(1)) >= min_major, (
             f"Expected {action}@v>={min_major}, found {action}@{ref}"
         )
+
+
+def test_module_manifest_matches_public_library():
+    from miles201_chat import ChatRuntime, ModelBackend, ToolRegistry, select_next_ticket
+
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    manifest = json.loads((REPO_ROOT / "ellmos-module.v2.json").read_text(encoding="utf-8"))
+
+    assert manifest["schema"] == "ellmos.module.v2"
+    assert manifest["id"] == project["name"]
+    assert manifest["visibility"] == "public-candidate"
+    assert (manifest["package"], manifest["version"]) == (project["name"], project["version"])
+    assert manifest["source_of_truth"] == {
+        "type": "git-repository",
+        "path": ".",
+        "repository": project["urls"]["Repository"].removesuffix(".git"),
+    }
+    assert manifest["kind"] == "library"
+    assert manifest["surfaces"] == ["library"]
+    assert manifest["entrypoints"] == {}
+    assert not any(project.get(group) for group in ("scripts", "gui-scripts", "entry-points"))
+    capabilities = {
+        "chat.runtime": ChatRuntime,
+        "runtime.model-backend": ModelBackend,
+        "runtime.tool-registry": ToolRegistry,
+        "runtime.inference-queue-policy": select_next_ticket,
+    }
+    assert set(manifest["provides"]) == capabilities.keys()
+    assert all(callable(capability) for capability in capabilities.values())
 
 
 def test_readme_and_readme_de_exist_and_bilingual_parity():
