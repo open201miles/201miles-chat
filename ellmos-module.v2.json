@@ -1,0 +1,43 @@
+{
+  "schema": "ellmos.module.v2",
+  "id": "201miles-chat",
+  "display_name": "201miles-chat",
+  "version": "0.3.3",
+  "category": "runtime",
+  "kind": "library",
+  "status": "staging",
+  "visibility": "public-candidate",
+  "description": "Backend-agnostic chat runtime with isolated sessions, model adapters, bounded tool execution, and a host-driven inference queue policy.",
+  "package": "201miles-chat",
+  "entrypoints": {},
+  "provides": [
+    "chat.runtime",
+    "runtime.model-backend",
+    "runtime.tool-registry",
+    "runtime.inference-queue-policy"
+  ],
+  "requires": [],
+  "optional": [],
+  "conflicts": [],
+  "surfaces": [
+    "library"
+  ],
+  "state": {
+    "ownership": "external",
+    "location": "user-home"
+  },
+  "boundaries": {
+    "network": "optional",
+    "data": "user-local",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ]
+  },
+  "source_of_truth": {
+    "type": "git-repository",
+    "path": ".",
+    "repository": "https://github.com/open201miles/201miles-chat"
+  }
+}
