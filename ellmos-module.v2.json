@@ -5,7 +5,7 @@
   "version": "0.3.3",
   "category": "runtime",
   "kind": "library",
-  "status": "active",
+  "status": "staging",
   "visibility": "public-candidate",
   "description": "Backend-agnostic chat runtime with isolated sessions, model adapters, bounded tool execution, and a host-driven inference queue policy.",
   "package": "201miles-chat",

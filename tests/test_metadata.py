@@ -67,6 +67,7 @@ def test_module_manifest_matches_public_library():
     assert manifest["schema"] == "ellmos.module.v2"
     assert manifest["id"] == project["name"]
     assert manifest["visibility"] == "public-candidate"
+    assert manifest["status"] == "staging"
     assert (manifest["package"], manifest["version"]) == (project["name"], project["version"])
     assert manifest["source_of_truth"] == {
         "type": "git-repository",
