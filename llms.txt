@@ -78,7 +78,7 @@ ruff check .
 ## Architectural Topology & Comparative Differentiation
 - **ASCII Four-View Architectural Topology:** High-level projection across User Application Layer, Dual-Mode Security Layer, Runtime Engine & Tool Dispatcher Layer, and Storage & Execution Layer.
 - **10-Dimension Comparative Matrix:** Benchmarked against LangChain, AutoGen, LlamaIndex, and Raw Provider SDKs on Local-First Zero-Egress, Fail-Closed Security, Concurrency Isolation, Process Elevation Guard, and In-Process Footprint.
-- **Statutory Disclaimer & SLA:** German Civil Code § 521 BGB gratuitous software liability limitation and binding 48-hour Security Response SLA (`https://github.com/open201miles/201miles-chat/security/advisories/new`).
+- **Statutory Disclaimer & SLA:** German Civil Code § 521 BGB gratuitous software liability limitation and targeted 48-hour Security Response SLA (`https://github.com/open201miles/201miles-chat/security/advisories/new`).
 
 ## Third-Party Licenses & Invariants
 - Core Dependencies: `httpx>=0.27` (BSD-3-Clause).
