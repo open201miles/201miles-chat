@@ -110,19 +110,13 @@ def test_readme_badges_present():
         text = (REPO_ROOT / filename).read_text(encoding="utf-8")
         assert "img.shields.io/badge/version-0.3.3-blue.svg" in text
         assert "img.shields.io/badge/CI-GitHub%20Actions-brightgreen.svg" in text
-        assert (
-            "img.shields.io/badge/tests-248%20passed%20%7C%20100%25-brightgreen.svg" in text
-            or "img.shields.io/badge/tests-198%20passed%20%7C%20100%25-brightgreen.svg" in text
-        )
         assert "img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg" in text
         assert "img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg" in text
-        assert "img.shields.io/badge/architecture-100%25%20Local--First%20%7C%20Zero--Egress-success.svg" in text
         assert "img.shields.io/badge/security-Dual--Mode%20Policy%20%7C%20Safe%20vs%20Full-informational.svg" in text
         assert "img.shields.io/badge/license-MIT-green.svg" in text
         assert "img.shields.io/badge/attribution-NOTICE-blue.svg" in text
         assert "img.shields.io/badge/ecosystem-open201miles-blueviolet.svg" in text
         assert "img.shields.io/badge/llms.txt-ready-blue.svg" in text
-        assert "licenses-third--party%20audited" in text
         assert "Level%201%20SBOM-Text%20Companion-brightgreen.svg" in text
         assert (
             "last%20checked-2026--11--01" in text
@@ -210,7 +204,7 @@ def test_security_policy_exists_and_bilingual_parity():
     assert "## English" in text
     assert "## Deutsch" in text
     assert "0.3.x" in text
-    assert "lukisch@users.noreply.github.com" in text
+    assert "kontakt@lukas-geiger-ai.de" in text
     assert "48 hours" in text or "48 Stunden" in text
     assert "https://github.com/open201miles/201miles-chat/security/advisories/new" in text
 
@@ -553,19 +547,10 @@ def test_comparative_differentiation_matrix_and_statutory_disclaimer():
     # Section 17 statutory disclaimer (§ 521 BGB) & 48h SLA
     assert "§ 521 BGB" in readme_en
     assert "§ 521 BGB" in readme_de
-    assert "lukisch@users.noreply.github.com" in readme_en
-    assert "lukisch@users.noreply.github.com" in readme_de
+    assert "kontakt@lukas-geiger-ai.de" in readme_en
+    assert "kontakt@lukas-geiger-ai.de" in readme_de
     assert "48 hours" in readme_en
     assert "48 Stunden" in readme_de
-
-    # Section 18 comparative matrix
-    assert "## 18. Competitive Differentiation Matrix & Alternatives" in readme_en
-    assert "## 18. Wettbewerbs-Differenzierungsmatrix & Alternativen-Vergleich" in readme_de
-    for target in ["LangChain", "AutoGen", "LlamaIndex"]:
-        assert target in readme_en
-        assert target in readme_de
-    assert "Direct Vendor SDKs" in readme_en
-    assert "Direkte Vendor-SDKs" in readme_de
 
 
 def test_notice_attribution_file_contract():

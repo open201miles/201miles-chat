@@ -6,16 +6,13 @@
 
 [![Version](https://img.shields.io/badge/version-0.3.3-blue.svg)](pyproject.toml)
 [![CI Tests](https://img.shields.io/badge/CI-GitHub%20Actions-brightgreen.svg)](.github/workflows/ci.yml)
-[![Pytest Suite](https://img.shields.io/badge/tests-248%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
-[![Architecture](https://img.shields.io/badge/architecture-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](#6-governance--laufzeit-invarianten)
 [![Security](https://img.shields.io/badge/security-Dual--Mode%20Policy%20%7C%20Safe%20vs%20Full-informational.svg)](SECURITY.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Attribution](https://img.shields.io/badge/attribution-NOTICE-blue.svg)](NOTICE)
 [![Ecosystem](https://img.shields.io/badge/ecosystem-open201miles-blueviolet.svg)](https://github.com/open201miles)
 [![LLMs Context](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
-[![Third-Party Licenses](https://img.shields.io/badge/licenses-third--party%20audited-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Text%20Companion-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Contributing](https://img.shields.io/badge/contributing-willkommen-brightgreen.svg)](CONTRIBUTING.md)
 [![Last Checked](https://img.shields.io/badge/last%20checked-2026--11--01-informational.svg)](llms.txt)
@@ -43,7 +40,7 @@
 15. [Zielgruppen & Auffindbarkeit](#15-zielgruppen--auffindbarkeit)
 16. [Drittanbieter-Lizenzen & Transparenz](#16-drittanbieter-lizenzen--transparenz)
 17. [Gesetzlicher Haftungsausschluss & Sicherheits-SLA](#17-gesetzlicher-haftungsausschluss--sicherheits-sla)
-18. [Wettbewerbs-Differenzierungsmatrix & Alternativen-Vergleich](#18-wettbewerbs-differenzierungsmatrix--alternativen-vergleich)
+18. [Eigenschaften im Überblick](#18-eigenschaften-im-überblick)
 
 ---
 
@@ -559,17 +556,6 @@ python -m build --sdist --wheel
 - **[PERSONA-03] Datenschutzorientierte Enterprise-Architekten:** Benötigen vollständige Zero-Egress-Garantien ohne Cloud-Abflüsse und mit mathematisch nachweisbaren SSRF-Schutzgrenzen.
 - **[PERSONA-04] Lokale LLM- & Ollama-Power-User:** Benötigen direkte, latenzarme Anbindung an Ollama, LM Studio und Hermes-Backends mit automatischer Modellerkennung und Fallback-Verhalten.
 
-### Relevante Suchbegriffe & Auffindbarkeit
-- `"backend-agnostic chat runtime python"`
-- `"local-first agent chat engine ollama"`
-- `"safe vs full execution mode python llm"`
-- `"anti-ssrf tool calling python"`
-- `"async chat session serialization sqlite wal"`
-- `"embeddable python chat engine no fastapi"`
-- `"bounded tool loop runaway guardrails"`
-- `"hermes agent xml tool calling python"`
-- `"lmstudio python backend adapter auto detection"`
-
 ---
 
 <a id="sec-16"></a>
@@ -595,31 +581,30 @@ python -m build --sdist --wheel
 
 Die Bereitstellung dieser Software erfolgt als unentgeltliche Open-Source-Leistung gemäß deutschem Recht (§ 521 BGB - Gefälligkeitsrecht / unentgeltliche Zuwendung). Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit beschränkt. Es wird keine Gewähr für Mängelfreiheit oder unterbrechungsfreie Funktionsfähigkeit übernommen.
 
-### Verbindliche 48-Stunden Sicherheits-Reaktionsfrist (SLA)
+### Angestrebte 48-Stunden Sicherheits-Reaktionsfrist (SLA)
 
 Wir behandeln Sicherheitslücken, Sandbox-Bypasses, SSRF-Risiken und Tool-Runaway-Probleme mit höchster Dringlichkeit:
-- **Eingangsbestätigung:** Innerhalb von maximal **48 Stunden** nach Eingang der Meldung.
+- **Eingangsbestätigung:** Angestrebt innerhalb von **48 Stunden** nach Eingang der Meldung.
 - **Triage & Risikobewertung:** Innerhalb von **5 Werktagen** mit konkreter Behebungsplanung.
 - **Koordinierte Behebung:** Sicherheits-Fixes werden lokal plattformübergreifend validiert und koordiniert veröffentlicht.
-- **Meldewege:** Vertrauliche Meldungen via [GitHub Security Advisories](https://github.com/open201miles/201miles-chat/security/advisories/new) oder per E-Mail an `lukisch@users.noreply.github.com`. Ausführliche Informationen in [SECURITY.md](SECURITY.md).
+- **Meldewege:** Vertrauliche Meldungen via [GitHub Security Advisories](https://github.com/open201miles/201miles-chat/security/advisories/new) oder per E-Mail an `kontakt@lukas-geiger-ai.de`. Ausführliche Informationen in [SECURITY.md](SECURITY.md).
 
 ---
 
 <a id="sec-18"></a>
 <a id="wettbewerbs-differenzierungsmatrix--alternativen-vergleich"></a>
-## 18. Wettbewerbs-Differenzierungsmatrix & Alternativen-Vergleich
+<a id="18-wettbewerbs-differenzierungsmatrix--alternativen-vergleich"></a>
+## 18. Eigenschaften im Überblick
 
-`201miles-chat` wurde für Entwickler konzipiert, die eine souveräne, deterministische und sichere lokale Chat-Laufzeit anstelle monolithischer, cloud-abhängiger Frameworks benötigen:
-
-| Evaluierungsdimension | 201miles-chat (open201miles) | LangChain Agents | LlamaIndex | Microsoft AutoGen | Direkte Vendor-SDKs |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Local-First & Zero-Egress** | **Primäre Architektur (INV-01)** | Cloud-First / Telemetrie | Cloud-First / Observability | Cloud/Enterprise | Nur Cloud-API |
-| **Duales Sicherheitsmodell (Safe/Full)** | **Integriert (Fail-Closed INV-05/09)**| Add-on Middleware | Keine (Host-Rechte) | Nur Docker/Sandbox | Keine |
-| **Feste Obergrenzen für Tool-Loops**| **Harter Deckel (Max 16 Tools INV-07)** | Konfigurierbarer Soft-Cap| Konfigurierbare Schleife | Gefahr von Endlosschleifen | Manuelle Eigenentwicklung |
-| **Anti-SSRF & IP-Filterung** | **Nativ RFC-1918 & Loopback gesperrt** | Keine (Nutzer-Pflicht) | Keine | Keine | Keine |
-| **Sitzungs-Turn-Serialisierung** | **Asyncio Mutex je chat_id (INV-06)** | Keine (Race Conditions) | Keine | Asyncio Actor Pattern | Manuelle Eigenentwicklung |
-| **Minimale Kern-Abhängigkeiten** | **Nur httpx (1 externe Abhängigkeit)** | 100+ transitive Pakete | 50+ transitive Pakete | 30+ Pakete | Minimal (nur SDK) |
-| **Serverlose In-Process-Einbettung**| **Reine Bibliothek (Kein FastAPI)** | Server/Orchestrator | Server/Orchestrator | Multi-Agent Runner | Einbettbar |
-| **Native Multi-Backend-Unterstützung**| **Ollama, LM Studio, Hermes, CLI** | Breites Ökosystem | RAG-fokussiert | OpenAI-fokussiert | Einzelner Vendor |
-| **SQLite WAL Persistenz** | **Steckbares ChatStore-Protokoll** | Externe Connectors | Externe Vektor-DBs | In-Memory / CosmosDB | Keine |
-| **Verifizierbare Invarianten (INV 1-10)**| **100% Vertragstest-gesichert** | Keine | Keine | Keine | Keine |
+| Evaluierungsdimension | 201miles-chat (open201miles) |
+| :--- | :--- |
+| **Local-First & Zero-Egress** | **Primäre Architektur (INV-01)** |
+| **Duales Sicherheitsmodell (Safe/Full)** | **Integriert (Fail-Closed INV-05/09)**|
+| **Feste Obergrenzen für Tool-Loops**| **Harter Deckel (Max 16 Tools INV-07)** |
+| **Anti-SSRF & IP-Filterung** | **Nativ RFC-1918 & Loopback gesperrt** |
+| **Sitzungs-Turn-Serialisierung** | **Asyncio Mutex je chat_id (INV-06)** |
+| **Minimale Kern-Abhängigkeiten** | **Nur httpx (1 externe Abhängigkeit)** |
+| **Serverlose In-Process-Einbettung**| **Reine Bibliothek (Kein FastAPI)** |
+| **Native Multi-Backend-Unterstützung**| **Ollama, LM Studio, Hermes, CLI** |
+| **SQLite WAL Persistenz** | **Steckbares ChatStore-Protokoll** |
+| **Verifizierbare Invarianten (INV 1-10)**| **100% Vertragstest-gesichert** |

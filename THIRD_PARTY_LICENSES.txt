@@ -37,7 +37,7 @@ INV-ISOLATION-06| Per-Chat Turn Serialization       | Asyncio mutex per chat_id 
 INV-BOUNDED-07 | Bounded Tool Loop Ceilings         | Max 16 tool calls, round cap         | MIT / PSFL-2.0
 INV-OFFLOAD-08 | Offloaded Synchronous Dispatch     | Worker threads via asyncio.to_thread | MIT / PSFL-2.0
 INV-FAILCLOSED-09| Fail-Closed Mode Coercion        | as_mode() strictly rejects invalid   | MIT / PSFL-2.0
-INV-SLA-10     | 48h Security & Governance SLA      | Committed response & triage SLA      | SECURITY.md
+INV-SLA-10     | 48h Security & Governance SLA      | Targeted response & triage SLA      | SECURITY.md
 
 ================================================================================
 3. ZERO-COPYLEFT ISOLATION GUARANTEE & RUNASINVOKER CERTIFICATION
@@ -92,7 +92,7 @@ gemäß deutschem Recht (§ 521 BGB - Gefälligkeitsrecht / unentgeltliche Zuwen
 Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit beschränkt. Es wird keine Gewähr
 für Mängelfreiheit oder unterbrechungsfreie Funktionsfähigkeit übernommen.
 
-Vulnerability reports received via GitHub Security Advisories or lukisch@users.noreply.github.com
+Vulnerability reports received via GitHub Security Advisories or kontakt@lukas-geiger-ai.de
 are acknowledged within 48 hours, triaged within 5 business days, and coordinated
 through responsible disclosure.
 
