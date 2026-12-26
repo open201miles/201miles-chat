@@ -8,6 +8,11 @@
   "status": "staging",
   "visibility": "public-candidate",
   "description": "Backend-agnostic chat runtime with isolated sessions, model adapters, bounded tool execution, and a host-driven inference queue policy.",
+  "languages": ["de", "en"],
+  "docs": {
+    "readme": "README.md",
+    "doc_de": "README_de.md"
+  },
   "package": "201miles-chat",
   "entrypoints": {},
   "provides": [
