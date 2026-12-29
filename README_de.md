@@ -39,7 +39,7 @@
 14. [Änderungshistorie & Herkunft](#14-änderungshistorie--herkunft)
 15. [Zielgruppen & Auffindbarkeit](#15-zielgruppen--auffindbarkeit)
 16. [Drittanbieter-Lizenzen & Transparenz](#16-drittanbieter-lizenzen--transparenz)
-17. [Gesetzlicher Haftungsausschluss & Sicherheits-SLA](#17-gesetzlicher-haftungsausschluss--sicherheits-sla)
+17. [Gesetzlicher Haftungsausschluss & Reaktionsziele](#17-gesetzlicher-haftungsausschluss--sicherheits-sla)
 18. [Eigenschaften im Überblick](#18-eigenschaften-im-überblick)
 
 ---
@@ -508,7 +508,7 @@ Für unbegleiteten Schleifenbetrieb, strukturierte Ergebnisse und Aufgabenplanun
 - Unprivilegierter Betrieb im Benutzer-Modus;
 - Strikte SSRF-Blockierung bei ausgehenden Web-Abrufen;
 - Sandbox-geschützte CLI-Backends verhindern unautorisierte Schreiboperationen;
-- Details zum Melden von Sicherheitslücken, 48-Stunden-SLA und Kontaktdaten finden sich in [SECURITY.md](SECURITY.md).
+- Details zum Melden von Sicherheitslücken, 48-Stunden-Reaktionsziel und Kontaktdaten finden sich in [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -575,17 +575,19 @@ python -m build --sdist --wheel
 
 <a id="sec-17"></a>
 <a id="gesetzlicher-haftungsausschluss--sicherheits-sla"></a>
-## 17. Gesetzlicher Haftungsausschluss & Sicherheits-SLA
+<a id="17-gesetzlicher-haftungsausschluss--sicherheits-sla"></a>
+## 17. Gesetzlicher Haftungsausschluss & Reaktionsziele
 
 ### Gesetzlicher Haftungsausschluss (§ 521 BGB)
 
 Die Bereitstellung dieser Software erfolgt als unentgeltliche Open-Source-Leistung gemäß deutschem Recht (§ 521 BGB - Gefälligkeitsrecht / unentgeltliche Zuwendung). Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit beschränkt. Es wird keine Gewähr für Mängelfreiheit oder unterbrechungsfreie Funktionsfähigkeit übernommen.
 
-### Angestrebte 48-Stunden Sicherheits-Reaktionsfrist (SLA)
+<a id="angestrebte-48-stunden-sicherheits-reaktionsfrist-sla"></a>
+### Reaktionsziele bei Sicherheitsmeldungen (48 Stunden)
 
-Wir behandeln Sicherheitslücken, Sandbox-Bypasses, SSRF-Risiken und Tool-Runaway-Probleme mit höchster Dringlichkeit:
-- **Eingangsbestätigung:** Angestrebt innerhalb von **48 Stunden** nach Eingang der Meldung.
-- **Triage & Risikobewertung:** Innerhalb von **5 Werktagen** mit konkreter Behebungsplanung.
+Wir behandeln Sicherheitslücken, Sandbox-Bypasses, SSRF-Risiken und Tool-Runaway-Probleme mit höchster Dringlichkeit. Dies sind Ziele, keine Zusagen:
+- **Eingangsbestätigung:** Ziel: innerhalb von **48 Stunden** nach Eingang der Meldung.
+- **Triage & Risikobewertung:** Ziel: innerhalb von **5 Werktagen**, mit konkreter Behebungsplanung.
 - **Koordinierte Behebung:** Sicherheits-Fixes werden lokal plattformübergreifend validiert und koordiniert veröffentlicht.
 - **Meldewege:** Vertrauliche Meldungen via [GitHub Security Advisories](https://github.com/open201miles/201miles-chat/security/advisories/new) oder per E-Mail an `kontakt@lukas-geiger-ai.de`. Ausführliche Informationen in [SECURITY.md](SECURITY.md).
 

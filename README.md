@@ -39,7 +39,7 @@ English | [Deutsch](README_de.md)
 14. [Changelog & Provenance](#14-changelog--provenance)
 15. [Target Personas & Discoverability](#15-target-personas--discoverability)
 16. [Third-Party Licenses & Transparency](#16-third-party-licenses--transparency)
-17. [Statutory Disclaimer & Security Response SLA](#17-statutory-disclaimer--security-response-sla)
+17. [Statutory Disclaimer & Security Response Targets](#17-statutory-disclaimer--security-response-sla)
 18. [At a glance](#18-at-a-glance)
 
 ---
@@ -509,7 +509,7 @@ For opt-in unattended runs, structured outcomes and task planning with existing 
 - Unprivileged user-mode execution;
 - Strict SSRF blocking on external HTTP requests;
 - Sandboxed CLI backends preventing unauthorized write actions;
-- For our vulnerability disclosure program, 48-hour SLA, and security contacts, see [SECURITY.md](SECURITY.md).
+- For our vulnerability disclosure program, 48-hour response target, and security contacts, see [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -576,7 +576,8 @@ python -m build --sdist --wheel
 
 <a id="sec-17"></a>
 <a id="statutory-disclaimer--security-response-sla"></a>
-## 17. Statutory Disclaimer & Security Response SLA
+<a id="17-statutory-disclaimer--security-response-sla"></a>
+## 17. Statutory Disclaimer & Security Response Targets
 
 ### Statutory Open-Source Disclaimer (§ 521 BGB)
 
@@ -584,11 +585,12 @@ Die Bereitstellung dieser Software erfolgt als unentgeltliche Open-Source-Leistu
 
 This software is provided free of charge under the MIT License and governed by German statutory law (§ 521 BGB). Liability is limited to intent and gross negligence. No warranty is provided for defect-free operation or continuous fitness for purpose.
 
-### Targeted 48-Hour Security Response SLA
+<a id="targeted-48-hour-security-response-sla"></a>
+### Security Response Targets (48 Hours)
 
-We treat all security vulnerabilities, sandbox escapes, SSRF attempts, and tool runaway risks with the highest priority:
-- **Initial Acknowledgment:** Within **48 hours** of receiving your report.
-- **Triage & Status Assessment:** Within **5 business days** with an initial risk assessment and remediation plan.
+We treat all security vulnerabilities, sandbox escapes, SSRF attempts, and tool runaway risks with the highest priority. These are targets, not guarantees:
+- **Initial Acknowledgment:** Target: within **48 hours** of receiving your report.
+- **Triage & Status Assessment:** Target: within **5 business days**, with an initial risk assessment and remediation plan.
 - **Coordinated Disclosure:** Coordinated patches are validated locally across operating systems and published via GitHub Advisories.
 - **Reporting Channels:** Submit private advisories via [GitHub Security Advisories](https://github.com/open201miles/201miles-chat/security/advisories/new) or contact `kontakt@lukas-geiger-ai.de`. For full details, see [SECURITY.md](SECURITY.md).
 

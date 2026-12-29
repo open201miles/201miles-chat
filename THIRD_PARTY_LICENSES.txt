@@ -37,7 +37,7 @@ INV-ISOLATION-06| Per-Chat Turn Serialization       | Asyncio mutex per chat_id 
 INV-BOUNDED-07 | Bounded Tool Loop Ceilings         | Max 16 tool calls, round cap         | MIT / PSFL-2.0
 INV-OFFLOAD-08 | Offloaded Synchronous Dispatch     | Worker threads via asyncio.to_thread | MIT / PSFL-2.0
 INV-FAILCLOSED-09| Fail-Closed Mode Coercion        | as_mode() strictly rejects invalid   | MIT / PSFL-2.0
-INV-SLA-10     | 48h Security & Governance SLA      | Targeted response & triage SLA      | SECURITY.md
+INV-SLA-10     | 48h Security & Governance Target   | Response and triage targets         | SECURITY.md
 
 ================================================================================
 3. ZERO-COPYLEFT ISOLATION GUARANTEE & RUNASINVOKER CERTIFICATION
@@ -84,7 +84,7 @@ setuptools (>=77)        PEP 517 / PEP 621 packaging and build backend          
 build (>=1.2)            Standard PEP 517 package builder                       MIT           pypa/build
 
 ================================================================================
-7. STATUTORY DISCLAIMER (§ 521 BGB) & 48H SECURITY RESPONSE SLA
+7. STATUTORY DISCLAIMER (§ 521 BGB) & 48H SECURITY RESPONSE TARGET
 ================================================================================
 
 Die Bereitstellung dieser Software erfolgt als unentgeltliche Open-Source-Leistung
@@ -93,7 +93,7 @@ Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit beschränkt. Es wird keine
 für Mängelfreiheit oder unterbrechungsfreie Funktionsfähigkeit übernommen.
 
 Vulnerability reports received via GitHub Security Advisories or kontakt@lukas-geiger-ai.de
-are acknowledged within 48 hours, triaged within 5 business days, and coordinated
+are, as a target, acknowledged within 48 hours and triaged within 5 business days, and coordinated
 through responsible disclosure.
 
 ================================================================================

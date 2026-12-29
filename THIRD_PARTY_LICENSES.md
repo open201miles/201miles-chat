@@ -79,7 +79,7 @@ The bulk of `201miles-chat` capabilities are built exclusively on the standard l
 | **INV-BOUNDED-07** | **Bounded Tool Loop Ceilings** | Enforced ceiling of max 16 tool calls per turn and bounded autonomous rounds to prevent runaway agent loops. |
 | **INV-OFFLOAD-08** | **Offloaded Synchronous Dispatch** | Synchronous tool handlers execute in worker threads via `asyncio.to_thread`, keeping the event loop responsive. |
 | **INV-FAILCLOSED-09** | **Fail-Closed Mode Coercion** | All mode arguments undergo strict validation via `as_mode()`; unknown or misspelled strings raise fatal `ValueError`. |
-| **INV-SLA-10** | **48h Security Response SLA** | Targeted vulnerability response within 48 hours via [SECURITY.md](SECURITY.md) and private GitHub security advisories. |
+| **INV-SLA-10** | **48h Security Response Target** | Aim: respond to vulnerability reports within 48 hours via [SECURITY.md](SECURITY.md) and private GitHub security advisories. |
 
 ---
 

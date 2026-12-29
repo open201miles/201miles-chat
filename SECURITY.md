@@ -32,10 +32,13 @@ We treat all security vulnerabilities, sandbox escapes, SSRF attempts, and tool 
    If GitHub Advisories is unavailable, please email our security team with full reproduction details, affected version, and impact assessment:
    - Primary Maintainer: `kontakt@lukas-geiger-ai.de`
 
-### Response SLA & Disclosure Timeline
+<a id="response-sla--disclosure-timeline"></a>
+### Response Targets & Disclosure Timeline
 
-- **Initial Acknowledgment:** Within **48 hours** of receiving your report.
-- **Triage & Status Assessment:** Within **5 business days** with an initial risk assessment and remediation plan.
+These are targets, not guarantees.
+
+- **Initial Acknowledgment:** Target: within **48 hours** of receiving your report.
+- **Triage & Status Assessment:** Target: within **5 business days**, with an initial risk assessment and remediation plan.
 - **Coordinated Disclosure:** Security patches are validated locally across operating systems and pushed via coordinated releases. We strictly adhere to responsible, coordinated disclosure practices.
 
 ### Core Security & Governance Invariants
@@ -74,10 +77,13 @@ Wir nehmen Sicherheits- und Governance-Meldungen sehr ernst. Sollten Sie eine Si
    Falls GitHub Advisories nicht genutzt werden kann, wenden Sie sich bitte per E-Mail an unser Team mit Reproduktionsschritten und Versionsangabe:
    - Primärer Kontakt: `kontakt@lukas-geiger-ai.de`
 
-### Reaktionsfristen (SLA) & Disclosure-Prozess
+<a id="reaktionsfristen-sla--disclosure-prozess"></a>
+### Reaktionsziele & Disclosure-Prozess
 
-- **Erste Eingangsbestätigung:** Angestrebt innerhalb von **48 Stunden**.
-- **Triage & Bewertungs-Update:** Innerhalb von **5 Werktagen** mit konkreter Risikoanalyse.
+Dies sind Ziele, keine Zusagen.
+
+- **Erste Eingangsbestätigung:** Ziel: innerhalb von **48 Stunden**.
+- **Triage & Bewertungs-Update:** Ziel: innerhalb von **5 Werktagen**, mit konkreter Risikoanalyse.
 - **Koordinierte Behebung:** Sicherheits-Fixes werden lokal auf mehreren Plattformen verifiziert und über koordinierte Releases publiziert.
 
 ### Zentrale Sicherheits- & Governance-Invarianten

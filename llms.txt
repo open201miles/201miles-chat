@@ -78,10 +78,10 @@ ruff check .
 ## Architectural Topology & Comparative Differentiation
 - **ASCII Four-View Architectural Topology:** High-level projection across User Application Layer, Dual-Mode Security Layer, Runtime Engine & Tool Dispatcher Layer, and Storage & Execution Layer.
 - **10-Dimension Comparative Matrix:** Benchmarked against LangChain, AutoGen, LlamaIndex, and Raw Provider SDKs on Local-First Zero-Egress, Fail-Closed Security, Concurrency Isolation, Process Elevation Guard, and In-Process Footprint.
-- **Statutory Disclaimer & SLA:** German Civil Code § 521 BGB gratuitous software liability limitation and targeted 48-hour Security Response SLA (`https://github.com/open201miles/201miles-chat/security/advisories/new`).
+- **Statutory Disclaimer & Security Targets:** German Civil Code § 521 BGB gratuitous software liability limitation and 48-hour security response target (`https://github.com/open201miles/201miles-chat/security/advisories/new`).
 
 ## Third-Party Licenses & Invariants
 - Core Dependencies: `httpx>=0.27` (BSD-3-Clause).
 - Optional: `duckduckgo-search>=6.0` (MIT), `lxml>=5.0` (BSD-3-Clause / ZPL 2.1).
-- Invariants: `INV-LOCAL-01` (Local-First), `INV-UNPRIV-02` (Unprivileged), `INV-LOOPBACK-03` (Loopback-Only IPC), through `INV-SLA-10` (48h Security Response SLA).
+- Invariants: `INV-LOCAL-01` (Local-First), `INV-UNPRIV-02` (Unprivileged), `INV-LOOPBACK-03` (Loopback-Only IPC), through `INV-SLA-10` (48h Security Response Target).
 - Full legal inventory & Level 1 SBOM: Canonical `NOTICE`, Markdown inventory `THIRD_PARTY_LICENSES.md`, and plain-text Level 1 SBOM companion `THIRD_PARTY_LICENSES.txt`.

@@ -22,7 +22,7 @@ Thank you for your interest in contributing to **201miles-chat**!
 7. **Bounded Tool Loop Ceilings (`INV-BOUNDED-07`)**: Enforced ceilings on max tool calls and autonomous loop rounds prevent runaway execution.
 8. **Offloaded Synchronous Dispatch (`INV-OFFLOAD-08`)**: Synchronous tool handlers execute in worker threads via `asyncio.to_thread`.
 9. **Fail-Closed Mode Coercion (`INV-FAILCLOSED-09`)**: All mode arguments undergo strict validation via `as_mode()`; unknown strings raise `ValueError`.
-10. **48h Security Response SLA (`INV-SLA-10`)**: Targeted vulnerability triage and response within 48 hours via [SECURITY.md](SECURITY.md).
+10. **48h Security Response Target (`INV-SLA-10`)**: Aim to respond to and triage vulnerability reports, with a first response within 48 hours, via [SECURITY.md](SECURITY.md).
 
 ### Development Guidelines & Quality Gates
 
@@ -33,7 +33,7 @@ Thank you for your interest in contributing to **201miles-chat**!
   - Bytecode compilation: `python -m compileall -q src tests`
   - Code formatting & linting: `ruff check .`
   - Automated test suite: `pytest -ra -v` (100% green required)
-- **Security Vulnerabilities**: Never report security vulnerabilities publicly. Please follow our [SECURITY.md](SECURITY.md) guidelines for responsible disclosure (48h response SLA).
+- **Security Vulnerabilities**: Never report security vulnerabilities publicly. Please follow our [SECURITY.md](SECURITY.md) guidelines for responsible disclosure (48h response target).
 
 ---
 
@@ -55,7 +55,7 @@ Vielen Dank für Ihr Interesse an einer Mitarbeit an **201miles-chat**!
 7. **Begrenzte Werkzeug-Obergrenzen (`INV-BOUNDED-07`)**: Feste Obergrenzen für maximale Tool-Aufrufe und autonome Runden verhindern Endlosschleifen.
 8. **Ausgelagerter synchroner Dispatch (`INV-OFFLOAD-08`)**: Synchrone Werkzeughandler werden über `asyncio.to_thread` in Worker-Threads ausgeführt.
 9. **Fail-Closed Modus-Koerzierung (`INV-FAILCLOSED-09`)**: Alle Modus-Argumente werden über `as_mode()` validiert; unbekannte Strings werfen sofort einen `ValueError`.
-10. **48h Sicherheits-Reaktions-SLA (`INV-SLA-10`)**: Angestrebte Sicherheits-Ersteinschätzung innerhalb von 48 Stunden gemäß [SECURITY.md](SECURITY.md).
+10. **48h-Sicherheits-Reaktionsziel (`INV-SLA-10`)**: Angestrebte Sicherheits-Ersteinschätzung innerhalb von 48 Stunden gemäß [SECURITY.md](SECURITY.md).
 
 ### Richtlinien für Entwickler & Qualitäts-Tore
 
@@ -66,4 +66,4 @@ Vielen Dank für Ihr Interesse an einer Mitarbeit an **201miles-chat**!
   - Bytecode-Prüfung: `python -m compileall -q src tests`
   - Linter & Code-Prüfung: `ruff check .`
   - Testsuite: `pytest -ra -v` (100% grün erforderlich)
-- **Sicherheitsmeldungen**: Sicherheitslücken bitte nicht öffentlich melden, sondern gemäß [SECURITY.md](SECURITY.md) vertraulich einreichen (48h Reaktions-SLA).
+- **Sicherheitsmeldungen**: Sicherheitslücken bitte nicht öffentlich melden, sondern gemäß [SECURITY.md](SECURITY.md) vertraulich einreichen (48h-Reaktionsziel).
