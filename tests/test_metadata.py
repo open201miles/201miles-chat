@@ -118,12 +118,6 @@ def test_readme_badges_present():
         assert "img.shields.io/badge/ecosystem-open201miles-blueviolet.svg" in text
         assert "img.shields.io/badge/llms.txt-ready-blue.svg" in text
         assert "Level%201%20SBOM-Text%20Companion-brightgreen.svg" in text
-        assert (
-            "last%20checked-2026--11--01" in text
-            or "last%20checked-2026--10--08" in text
-            or "last%20checked-2026--10--01" in text
-            or "last%20checked-2026--09--28" in text
-        )
         assert ("contributing-welcome" in text or "contributing-willkommen" in text)
 
 

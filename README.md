@@ -15,7 +15,6 @@ English | [Deutsch](README_de.md)
 [![LLMs Context](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
 [![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Text%20Companion-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Contributing](https://img.shields.io/badge/contributing-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Last Checked](https://img.shields.io/badge/last%20checked-2026--11--01-informational.svg)](llms.txt)
 
 > **Backend-agnostic Python chat runtime with isolated sessions, model adapters, dual-mode security, and bounded tool execution for local-first agent systems.**
 

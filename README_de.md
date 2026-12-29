@@ -15,7 +15,6 @@
 [![LLMs Context](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
 [![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Text%20Companion-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Contributing](https://img.shields.io/badge/contributing-willkommen-brightgreen.svg)](CONTRIBUTING.md)
-[![Last Checked](https://img.shields.io/badge/last%20checked-2026--11--01-informational.svg)](llms.txt)
 
 > **Backend-agnostische Python-Chat-Runtime mit isolierten Sitzungen, Modell-Adaptern, Dual-Mode-Sicherheitsarchitektur und begrenzter Werkzeug-Ausführung für lokale Agenten-Systeme.**
 
@@ -218,6 +217,7 @@ flowchart TD
 
 <a id="sec-05"></a>
 <a id="end-to-end-chat--werkzeug-lebenszyklus"></a>
+<a id="5-end-to-end-chat--werkzeug-lebenszyklus"></a>
 ## 5. End-to-End Chat- & Werkzeug-Lebenszyklus
 
 ```mermaid
@@ -270,6 +270,7 @@ sequenceDiagram
 
 <a id="sec-06"></a>
 <a id="governance--laufzeit-invarianten"></a>
+<a id="6-governance--laufzeit-invarianten"></a>
 ## 6. Governance- & Laufzeit-Invarianten
 
 | # | Invariante | Beschreibung | Verifikationsmethode |

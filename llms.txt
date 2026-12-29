@@ -75,9 +75,8 @@ ruff check .
 3. `[PERSONA-03]` Privacy-First Security Architects: Safe mode defaults, zero egress, and anti-SSRF protections.
 4. `[PERSONA-04]` Local LLM & Ollama Engineers: Native Ollama, LM Studio, and Hermes adapters with auto-detection.
 
-## Architectural Topology & Comparative Differentiation
+## Architectural Topology
 - **ASCII Four-View Architectural Topology:** High-level projection across User Application Layer, Dual-Mode Security Layer, Runtime Engine & Tool Dispatcher Layer, and Storage & Execution Layer.
-- **10-Dimension Comparative Matrix:** Benchmarked against LangChain, AutoGen, LlamaIndex, and Raw Provider SDKs on Local-First Zero-Egress, Fail-Closed Security, Concurrency Isolation, Process Elevation Guard, and In-Process Footprint.
 - **Statutory Disclaimer & Security Targets:** German Civil Code § 521 BGB gratuitous software liability limitation and 48-hour security response target (`https://github.com/open201miles/201miles-chat/security/advisories/new`).
 
 ## Third-Party Licenses & Invariants
